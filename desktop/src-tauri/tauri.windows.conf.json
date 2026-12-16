@@ -1,0 +1,23 @@
+{
+  "productName": "트랙셔플",
+  "mainBinaryName": "트랙셔플",
+  "app": {
+    "windows": [
+      {
+        "title": "TrackShuffle",
+        "width": 1180,
+        "height": 819,
+        "minWidth": 760,
+        "minHeight": 560
+      }
+    ]
+  },
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "languages": ["English", "Korean"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

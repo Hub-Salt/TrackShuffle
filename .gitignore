@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+desktop/node_modules/
+desktop/build/
+desktop/.tools/
+desktop/src-tauri/target/
+outputs/
+work/numbering-test-fixtures/
+*.dmg
+*.exe

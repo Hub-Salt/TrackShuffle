@@ -1,0 +1,28 @@
+[package]
+name = "mp3-file-manager"
+version = "1.1.1"
+description = "Local audio track shuffler"
+authors = ["HubSalt"]
+edition = "2021"
+
+[lib]
+name = "mp3_file_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "trackshuffle"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "bmp"] }
+lofty = "0.25.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+

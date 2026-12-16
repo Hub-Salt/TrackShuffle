@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>트랙셔플</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="트랙셔플 홈"><span class="brand-mark"><svg class="brand-mark-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".58" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5h2c3.7 0 4.5 7 8.3 7h5"/><path d="M6.5 19.5h2c3.7 0 4.5-7 8.3-7h5"/></g><path fill="currentColor" d="M20.4 10l5 2.5-5 2.5zM20.4 17l5 2.5-5 2.5z"/><circle cx="16" cy="16" r="1.8" fill="#237c58" stroke="currentColor" stroke-width="1"/></svg></span><span>트랙셔플</span></a>
+      <div class="top-actions">
+        <button class="button button-primary" id="choose-folder">폴더 선택</button>
+      </div>
+    </header>
+    <div class="browser-warning hidden" id="browser-warning" role="alert">브라우저에서 폴더 선택이 안 되면 Chrome/Edge를 사용하거나 Brave의 File System Access API 설정을 확인해 주세요.</div>
+
+    <section class="welcome" id="welcome">
+      <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 13.5A3.5 3.5 0 0 1 10.5 10h10l4 4h13A3.5 3.5 0 0 1 41 17.5v18a3.5 3.5 0 0 1-3.5 3.5h-27A3.5 3.5 0 0 1 7 35.5z"/><path d="M7.5 19h33"/></svg></div>
+      <h1>음악 폴더를 선택하세요</h1>
+      <p>선택한 폴더 바로 안에 있는 음원 파일을 확인하고 무작위 번호를 지정할 수 있어요.</p>
+      <button class="button button-primary button-large" id="choose-folder-empty">폴더 선택하기 <span aria-hidden="true">↗</span></button>
+      <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+      <noscript><div class="browser-warning">이 앱을 사용하려면 브라우저에서 JavaScript를 켜야 합니다.</div></noscript>
+    </section>
+
+    <section class="workspace hidden" id="workspace" aria-label="파일 탐색기">
+      <section class="file-area">
+        <div class="toolbar">
+          <div class="breadcrumbs" id="breadcrumbs"></div>
+          <div class="toolbar-actions">
+            <div class="statusbar toolbar-status"><span id="item-count">항목 0개</span><span id="operation-status" class="status-ready">확인</span></div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="음원 이름 검색" autocomplete="off"><kbd id="search-shortcut">⌘ K</kbd></label>
+            <button class="icon-button" id="refresh" title="새로고침" aria-label="새로고침">↻</button>
+            <label class="extension-select">확장자 <select id="extension-filter" aria-label="음원 확장자 필터"><option value="all" selected>전체</option></select></label>
+            <button class="button button-primary" id="number-files">번호 부여 실행</button>
+            <button class="button button-remove-numbering" id="remove-numbering">번호 제거</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="name-heading">이름</th><th>종류</th><th>수정한 날짜</th><th>크기</th></tr></thead>
+            <tbody id="file-list"></tbody>
+          </table>
+          <div class="empty-state hidden" id="empty-state"><div class="empty-icon">⌕</div><strong id="empty-title">음원 파일이 없어요</strong><span id="empty-description">선택한 폴더 바로 안에 음원 파일이 없습니다.</span></div>
+        </div>
+      </section>
+    </section>
+    <div class="loading-overlay hidden" id="loading-overlay" role="status" aria-live="polite" aria-label="번호 변경 진행 상황">
+      <div class="loading-card">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div class="loading-kicker">음원 파일 정리 중</div>
+        <h2 id="loading-title">번호 변경을 준비하고 있어요</h2>
+        <p id="loading-message">파일을 안전하게 처리하고 있습니다.</p>
+        <div class="loading-progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loading-progress-fill"></span></div>
+        <div class="loading-meta"><span id="loading-step">시작 중</span><span id="loading-percent">0%</span></div>
+        <div class="loading-note">작업이 끝날 때까지 이 페이지를 닫지 마세요.</div>
+        <button class="button button-quiet" id="loading-cancel" type="button">취소</button>
+      </div>
+    </div>
+    <dialog class="number-dialog" id="number-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-kicker">음원 일괄 정리</div>
+        <h2 id="number-dialog-title">파일명을 변경할까요?</h2>
+        <p id="number-summary"></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel">취소</button>
+          <button type="button" class="button button-primary" id="confirm-numbering">실행</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="details-dialog" id="details-dialog" aria-labelledby="details-title">
+      <div class="details-card">
+        <div class="details-heading"><div><div class="dialog-kicker">음원 정보 편집</div><h2 id="details-title">세부정보변경</h2><p id="details-filename"></p></div><button class="details-close-x" id="details-close-x" type="button" aria-label="닫기">×</button></div>
+        <div class="details-content">
+          <section class="details-cover-section" aria-label="앨범 커버">
+            <div class="details-cover-frame"><img id="details-cover" alt="앨범 커버 미리보기" class="hidden"><span id="details-cover-placeholder">앨범 커버 없음</span></div>
+            <div class="details-cover-actions"><button class="button button-quiet" id="details-extract-cover" type="button">추출</button><button class="button button-quiet" id="details-change-cover" type="button">변경</button><button class="button button-quiet" id="details-crop-cover" type="button" disabled>자르기</button><button class="button button-quiet" id="details-remove-cover" type="button" disabled>삭제</button></div>
+            <input id="details-cover-file" type="file" accept=".jpg,.jpeg,.png,.gif,.bmp,.tif,.tiff,image/jpeg,image/png,image/gif,image/bmp,image/tiff" hidden>
+          </section>
+          <section class="details-fields" id="details-fields" aria-label="음원 세부정보"></section>
+        </div>
+        <datalist id="details-genre-values">
+          <option value="트로트"><option value="발라드"><option value="댄스"><option value="팝"><option value="록"><option value="힙합"><option value="R&B"><option value="재즈"><option value="클래식"><option value="포크"><option value="국악"><option value="OST"><option value="EDM"><option value="CCM"><option value="기타">
+        </datalist>
+        <div class="details-footer"><div class="details-message hidden" id="details-message" role="status" aria-live="polite"></div><div class="details-actions"><button class="button button-primary" id="details-save" type="button" disabled>저장</button><button class="button button-quiet" id="details-close" type="button">닫기</button></div></div>
+      </div>
+    </dialog>
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

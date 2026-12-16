@@ -1,0 +1,47 @@
+name: Build installers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: macos
+          - os: windows-latest
+            name: windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install frontend dependencies
+        working-directory: desktop
+        run: npm ci
+      - name: Build macOS dmg
+        if: matrix.name == 'macos'
+        working-directory: desktop
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          npm run tauri build -- --target universal-apple-darwin --bundles dmg
+      - name: Build Windows installer
+        if: matrix.name == 'windows'
+        working-directory: desktop
+        run: npm run build:windows:x64
+      - name: Upload macOS dmg
+        if: matrix.name == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrackShuffle-macos
+          path: desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+      - name: Upload Windows installer
+        if: matrix.name == 'windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrackShuffle-windows
+          path: desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe

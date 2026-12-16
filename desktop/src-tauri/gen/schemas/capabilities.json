@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"음원 파일 정리 기본 권한","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open","dialog:allow-save"]}}
