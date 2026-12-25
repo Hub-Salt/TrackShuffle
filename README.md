@@ -2,13 +2,11 @@
 
 This app was started with ChatGPT and developed with Muse through vibe coding.
 
-A desktop app that explores and searches audio files directly inside a local folder you choose, shuffles them by artist, and assigns sequential numbers to the file names. Files are processed on your computer only.
+A desktop app that explores and searches audio files directly inside a local folder you choose, shuffles them by artist, and assigns sequential numbers to the file names.
 
 It was made for players such as older car stereos where shuffle mode keeps turning itself off: the numbered file names play in shuffled order even without a shuffle feature.
 
 It loads common audio formats such as MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, and DFF. Video files such as MP4, MOV, MKV, AVI, and WebM, as well as subfolders, are excluded.
-
-macOS helper files such as `._` files, hidden files starting with a dot, and file system metadata are excluded. Windows hidden/system attributes and the macOS hidden flag are also checked.
 
 ## How to use
 
@@ -31,13 +29,11 @@ See [desktop/README.md](desktop/README.md) for build instructions.
 
 이 앱은 ChatGPT로 시작해 Muse와 함께 바이브 코딩으로 개발했습니다.
 
-사용자가 지정한 로컬 폴더 바로 안의 음원 파일을 탐색·검색하고, 가수별로 무작위 배치해 파일명에 연속 번호를 부여하는 데스크톱 앱입니다. 파일은 이 컴퓨터 안에서 처리됩니다.
+사용자가 지정한 로컬 폴더 바로 안의 음원 파일을 탐색·검색하고, 가수별로 무작위 배치해 파일명에 연속 번호를 부여하는 데스크톱 앱입니다.
 
 오래된 차량 오디오처럼 랜덤 재생이 매번 풀리는 기기에서도, 파일명 번호 순서대로 섞인 것처럼 재생할 수 있게 만든 앱입니다.
 
 MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, DFF 등 일반적인 음원 형식을 불러옵니다. MP4, MOV, MKV, AVI, WebM 등 영상 파일과 하위 폴더는 제외합니다.
-
-파일명 앞의 `._` 같은 macOS 보조 파일과 점으로 시작하는 숨김 파일, 파일 시스템 메타데이터를 제외합니다. Windows 숨김·시스템 속성과 macOS 숨김 플래그도 확인합니다.
 
 ## 사용 방법
 
