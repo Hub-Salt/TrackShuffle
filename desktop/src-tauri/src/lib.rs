@@ -44,9 +44,16 @@ struct AudioDetails {
 }
 
 #[derive(Serialize)]
+struct CoverInfo {
+    data_url: String,
+    pic_type: String,
+}
+
+#[derive(Serialize)]
 struct AudioDetailsResult {
     details: AudioDetails,
     cover_data_url: Option<String>,
+    covers: Vec<CoverInfo>,
 }
 
 fn selected_directory(path: &str) -> Result<PathBuf, String> {
@@ -267,7 +274,19 @@ fn read_audio_details(path: String, name: String) -> Result<AudioDetailsResult, 
     let file_path = audio_file_path(&folder, &name)?;
     let tagged_file = read_from_path(&file_path).map_err(|error| format!("음원 세부정보를 읽지 못했습니다: {error}"))?;
     let tag = tagged_file.primary_tag().or_else(|| tagged_file.tags().first());
+    let covers = tagged_file.primary_tag().map(|tag| tag.pictures().iter().map(|picture| {
+        let mime = picture.mime_type().map(|mime| mime.as_str()).unwrap_or("image/jpeg");
+        CoverInfo {
+            data_url: if picture.data().is_empty() || picture.data().len() > 8 * 1024 * 1024 {
+                String::new()
+            } else {
+                format!("data:{mime};base64,{}", BASE64.encode(picture.data()))
+            },
+            pic_type: format!("{:?}", picture.pic_type()),
+        }
+    }).collect()).unwrap_or_default();
     Ok(AudioDetailsResult {
+        covers,
         details: AudioDetails {
             title: tag_text(tag, ItemKey::TrackTitle),
             artist: tag_text(tag, ItemKey::TrackArtist),
@@ -291,6 +310,8 @@ fn save_audio_details(
     details: AudioDetails,
     cover_data_url: Option<String>,
     remove_cover: bool,
+    remove_cover_indexes: Vec<usize>,
+    replace_cover_index: Option<usize>,
 ) -> Result<(), String> {
     let folder = selected_directory(&path)?;
     let file_path = audio_file_path(&folder, &name)?;
@@ -321,9 +342,6 @@ fn save_audio_details(
         tag.remove_key(key);
         if !value.trim().is_empty() { tag.insert_text(key, value); }
     }
-    if remove_cover {
-        tag.remove_picture_type(PictureType::CoverFront);
-    }
     if let Some(data_url) = cover_data_url {
         let (header, encoded) = data_url.split_once(',').ok_or("앨범 커버 데이터가 올바르지 않습니다.")?;
         let mime = header.strip_prefix("data:").and_then(|value| value.strip_suffix(";base64"))
@@ -335,11 +353,30 @@ fn save_audio_details(
         }
         let mut cursor = std::io::Cursor::new(bytes.clone());
         Picture::from_reader(&mut cursor).map_err(|_| "지원하지 않는 이미지 형식입니다. JPG, PNG, GIF, BMP 또는 TIFF를 사용하세요.")?;
+        let replaced_type = replace_cover_index
+            .and_then(|index| tag.pictures().get(index))
+            .map(|picture| picture.pic_type());
+        if let (Some(index), Some(pic_type)) = (replace_cover_index, replaced_type) {
+            tag.set_picture(index, Picture::unchecked(bytes)
+                .mime_type(MimeType::from_str(mime))
+                .pic_type(pic_type)
+                .build());
+        } else {
+            tag.remove_picture_type(PictureType::CoverFront);
+            tag.push_picture(Picture::unchecked(bytes)
+                .mime_type(MimeType::from_str(mime))
+                .pic_type(PictureType::CoverFront)
+                .build());
+        }
+    }
+    let mut indexes = remove_cover_indexes;
+    indexes.sort_unstable();
+    indexes.dedup();
+    for index in indexes.into_iter().rev() {
+        if index < tag.pictures().len() { tag.remove_picture(index); }
+    }
+    if remove_cover {
         tag.remove_picture_type(PictureType::CoverFront);
-        tag.push_picture(Picture::unchecked(bytes)
-            .mime_type(MimeType::from_str(mime))
-            .pic_type(PictureType::CoverFront)
-            .build());
     }
     let extension = file_path.extension().and_then(|ext| ext.to_str()).unwrap_or_default();
     let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos();
