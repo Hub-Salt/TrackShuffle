@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "음원 파일 정리 기본 권한",
   "windows": ["main"],
-  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save"]
+  "permissions": ["core:default", "core:window:allow-set-title", "dialog:allow-open", "dialog:allow-save"]
 }
