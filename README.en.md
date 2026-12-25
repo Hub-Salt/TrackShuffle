@@ -6,6 +6,8 @@ This app was started with ChatGPT and developed with Muse through vibe coding.
 
 A desktop app that explores and searches audio files directly inside a local folder you choose, shuffles them by artist, and assigns sequential numbers to the file names. Files are processed on your computer only.
 
+It was made for players such as older car stereos where shuffle mode keeps turning itself off: the numbered file names play in shuffled order even without a shuffle feature.
+
 It loads common audio formats such as MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, and DFF. Video files such as MP4, MOV, MKV, AVI, and WebM, as well as subfolders, are excluded.
 
 macOS helper files such as `._` files, hidden files starting with a dot, and file system metadata are excluded. Windows hidden/system attributes and the macOS hidden flag are also checked.
