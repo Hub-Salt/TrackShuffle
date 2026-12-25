@@ -11,7 +11,7 @@ npm run build -- --target universal-apple-darwin --bundles app
 
 APP_VERSION="$("${TOOL_ROOT}/node/bin/node" -p "require('./src-tauri/tauri.conf.json').version")"
 BUNDLE_DIR="src-tauri/target/universal-apple-darwin/release/bundle"
-APP_PATH="${BUNDLE_DIR}/macos/트랙셔플.app"
+APP_PATH="${BUNDLE_DIR}/macos/TrackShuffle.app"
 DMG_DIR="${BUNDLE_DIR}/dmg"
 DMG_PATH="${DMG_DIR}/TrackShuffle_${APP_VERSION}_universal.dmg"
 TEMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/trackshuffle-dmg.XXXXXX")"
@@ -19,7 +19,7 @@ trap 'rm -rf "$TEMP_ROOT"' EXIT
 
 STAGE_DIR="${TEMP_ROOT}/stage"
 mkdir -p "$STAGE_DIR" "$DMG_DIR"
-ditto "$APP_PATH" "${STAGE_DIR}/트랙셔플.app"
+ditto "$APP_PATH" "${STAGE_DIR}/TrackShuffle.app"
 ln -s /Applications "${STAGE_DIR}/Applications"
 
 RAW_DMG="${TEMP_ROOT}/TrackShuffle-raw.dmg"

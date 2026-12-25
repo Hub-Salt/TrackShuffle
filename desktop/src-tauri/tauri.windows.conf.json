@@ -1,6 +1,6 @@
 {
-  "productName": "트랙셔플",
-  "mainBinaryName": "트랙셔플",
+  "productName": "TrackShuffle",
+  "mainBinaryName": "TrackShuffle",
   "app": {
     "windows": [
       {
