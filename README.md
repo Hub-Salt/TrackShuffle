@@ -8,6 +8,10 @@ It was made for players such as older car stereos where shuffle mode keeps turni
 
 It loads common audio formats such as MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, and DFF. Video files such as MP4, MOV, MKV, AVI, and WebM, as well as subfolders, are excluded.
 
+## Download
+
+Get the latest macOS and Windows installers from [Releases](https://github.com/Hub-Salt/TrackShuffle/releases).
+
 ## How to use
 
 1. Click **Choose Folder** and pick the folder containing your audio files.
@@ -18,8 +22,6 @@ It loads common audio formats such as MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, 
 ## Structure
 
 - `desktop/` — Tauri 2 desktop app for macOS and Windows (HTML/CSS/JavaScript frontend, Rust backend)
-- `requirements.md` — draft requirements
-- `outputs/` — build artifacts
 
 See [desktop/README.md](desktop/README.md) for build instructions.
 
@@ -35,6 +37,10 @@ See [desktop/README.md](desktop/README.md) for build instructions.
 
 MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, DFF 등 일반적인 음원 형식을 불러옵니다. MP4, MOV, MKV, AVI, WebM 등 영상 파일과 하위 폴더는 제외합니다.
 
+## 다운로드
+
+최신 맥·윈도우 설치 파일은 [Releases](https://github.com/Hub-Salt/TrackShuffle/releases)에서 받을 수 있습니다.
+
 ## 사용 방법
 
 1. **폴더 선택**을 누르고 음원이 들어 있는 폴더를 고릅니다.
@@ -45,7 +51,5 @@ MP3, M4A, AAC, WAV, FLAC, OGG, OPUS, WMA, AIFF, APE, DSF, DFF 등 일반적인 �
 ## 구조
 
 - `desktop/` — Tauri 2 기반 macOS·Windows 데스크톱 앱 (프론트엔드 HTML/CSS/JavaScript, 백엔드 Rust)
-- `requirements.md` — 요구사항 초안
-- `outputs/` — 빌드 결과물 보관
 
 빌드 방법은 [desktop/README.md](desktop/README.md)를 참고하세요.
