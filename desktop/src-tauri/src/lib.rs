@@ -393,6 +393,30 @@ fn save_audio_details(
 }
 
 #[tauri::command]
+fn read_image_file(path: String) -> Result<String, String> {
+    let file_path = PathBuf::from(&path);
+    let extension = file_path.extension().and_then(|ext| ext.to_str()).unwrap_or_default().to_lowercase();
+    let mime = match extension.as_str() {
+        "jpg" | "jpeg" => "image/jpeg",
+        "png" => "image/png",
+        "gif" => "image/gif",
+        "bmp" => "image/bmp",
+        "tif" | "tiff" => "image/tiff",
+        "webp" => "image/webp",
+        _ => return Err("이미지 파일만 앨범 커버로 사용할 수 있습니다.".into()),
+    };
+    let bytes = fs::read(&file_path).map_err(|error| format!("이미지 파일을 읽지 못했습니다: {error}"))?;
+    if bytes.len() < 8 || bytes.len() > 8 * 1024 * 1024 {
+        return Err("앨범 커버는 8MB 이하 이미지여야 합니다.".into());
+    }
+    if mime != "image/webp" {
+        let mut cursor = std::io::Cursor::new(bytes.as_slice());
+        Picture::from_reader(&mut cursor).map_err(|_| "지원하지 않는 이미지 형식입니다. JPG, PNG, GIF, BMP, TIFF 또는 WEBP를 사용하세요.")?;
+    }
+    Ok(format!("data:{mime};base64,{}", BASE64.encode(&bytes)))
+}
+
+#[tauri::command]
 fn export_album_cover(output_path: String, data_url: String) -> Result<(), String> {
     let (header, encoded) = data_url.split_once(',').ok_or("앨범 커버 데이터가 올바르지 않습니다.")?;
     let mime = header.strip_prefix("data:").and_then(|value| value.strip_suffix(";base64"))
@@ -522,7 +546,7 @@ fn rename_batch(path: String, mapping: Vec<RenamePair>) -> Result<Vec<AudioEntry
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![list_audio, open_audio_file, read_album_art, read_audio_details, save_audio_details, export_album_cover, rename_batch, check_interrupted, recover_interrupted, cancel_rename])
+        .invoke_handler(tauri::generate_handler![list_audio, open_audio_file, read_album_art, read_audio_details, save_audio_details, read_image_file, export_album_cover, rename_batch, check_interrupted, recover_interrupted, cancel_rename])
         .run(tauri::generate_context!())
         .expect("트랙셔플 실행에 실패했습니다.");
 }
