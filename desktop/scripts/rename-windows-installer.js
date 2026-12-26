@@ -9,14 +9,10 @@ if (!supportedTargets.has(target)) {
 
 const version = require('../src-tauri/tauri.conf.json').version;
 const bundleDirectory = path.join(__dirname, '..', 'src-tauri', 'target', target, 'release', 'bundle', 'nsis');
-const sourcePath = path.join(bundleDirectory, `트랙셔플_${version}_x64-setup.exe`);
 const outputPath = path.join(bundleDirectory, `TrackShuffle_${version}_x64-setup.exe`);
 
-if (!fs.existsSync(sourcePath)) {
-  if (fs.existsSync(outputPath)) process.exit(0);
-  throw new Error(`Windows setup file not found: ${sourcePath}`);
+if (!fs.existsSync(outputPath)) {
+  throw new Error(`Windows setup file not found: ${outputPath}`);
 }
 
-fs.rmSync(outputPath, { force: true });
-fs.renameSync(sourcePath, outputPath);
 console.log(`Windows setup filename: ${path.basename(outputPath)}`);
