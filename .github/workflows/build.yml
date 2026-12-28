@@ -33,6 +33,12 @@ jobs:
         if: matrix.name == 'windows'
         working-directory: desktop
         run: npm run build:windows:x64
+      - name: Zip Windows installer
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          cd desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis
+          Get-ChildItem *.exe | ForEach-Object { Compress-Archive -Path $_.FullName -DestinationPath ($_.BaseName + '.zip') -Force }
       - name: Upload macOS dmg
         if: matrix.name == 'macos'
         uses: actions/upload-artifact@v6
@@ -44,4 +50,4 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: TrackShuffle-windows
-          path: desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          path: desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.zip

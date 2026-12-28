@@ -29,9 +29,8 @@
     <section class="workspace hidden" id="workspace" aria-label="파일 탐색기">
       <section class="file-area">
         <div class="toolbar">
-          <div class="breadcrumbs" id="breadcrumbs"></div>
+          <div class="folder-heading"><div class="breadcrumbs" id="breadcrumbs"></div><span id="item-count">항목 0개</span><span id="operation-status" class="hidden">확인</span></div>
           <div class="toolbar-actions">
-            <div class="statusbar toolbar-status"><span id="item-count">항목 0개</span><span id="operation-status" class="status-ready">확인</span></div>
             <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="음원 이름 검색" autocomplete="off"><kbd id="search-shortcut">⌘ K</kbd></label>
             <button class="icon-button" id="refresh" title="새로고침" aria-label="새로고침">↻</button>
             <label class="extension-select">확장자 <select id="extension-filter" aria-label="음원 확장자 필터"><option value="all" selected>전체</option></select></label>

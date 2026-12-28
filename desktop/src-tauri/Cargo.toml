@@ -1,6 +1,6 @@
 [package]
 name = "mp3-file-manager"
-version = "1.2.0"
+version = "1.2.1"
 description = "Local audio track shuffler"
 authors = ["HubSalt"]
 edition = "2021"

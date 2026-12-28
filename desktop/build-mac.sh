@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-TOOL_ROOT="${HOME}/Library/Application Support/MP3TrackShuffleTools"
+TOOL_ROOT="${HOME}/Downloads/VibeCoding/00.공용도구"
 export PATH="${TOOL_ROOT}/node/bin:${TOOL_ROOT}/cargo/bin:${PATH}"
 export CARGO_HOME="${TOOL_ROOT}/cargo"
 export RUSTUP_HOME="${TOOL_ROOT}/rustup"
