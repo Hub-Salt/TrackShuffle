@@ -15,25 +15,29 @@
         <button class="button button-primary" id="choose-folder">폴더 선택</button>
       </div>
     </header>
-    <div class="browser-warning hidden" id="browser-warning" role="alert">브라우저에서 폴더 선택이 안 되면 Chrome/Edge를 사용하거나 Brave의 File System Access API 설정을 확인해 주세요.</div>
 
     <section class="welcome" id="welcome">
       <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 13.5A3.5 3.5 0 0 1 10.5 10h10l4 4h13A3.5 3.5 0 0 1 41 17.5v18a3.5 3.5 0 0 1-3.5 3.5h-27A3.5 3.5 0 0 1 7 35.5z"/><path d="M7.5 19h33"/></svg></div>
       <h1>음악 폴더를 선택하세요</h1>
       <p>선택한 폴더 바로 안에 있는 음원 파일을 확인하고 무작위 번호를 지정할 수 있어요.</p>
       <button class="button button-primary button-large" id="choose-folder-empty">폴더 선택하기 <span aria-hidden="true">↗</span></button>
-      <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
-      <noscript><div class="browser-warning">이 앱을 사용하려면 브라우저에서 JavaScript를 켜야 합니다.</div></noscript>
     </section>
 
     <section class="workspace hidden" id="workspace" aria-label="파일 탐색기">
       <section class="file-area">
         <div class="toolbar">
-          <div class="folder-heading"><div class="breadcrumbs" id="breadcrumbs"></div><span id="item-count">항목 0개</span><span id="operation-status" class="hidden">확인</span></div>
+          <div class="folder-heading">
+            <div class="folder-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <div class="folder-text">
+              <div class="breadcrumbs" id="breadcrumbs"></div>
+              <div class="folder-summary">선택한 폴더</div>
+            </div>
+            <span id="item-count">총 0곡</span>
+            <span id="operation-status" class="hidden">확인</span>
+          </div>
           <div class="toolbar-actions">
             <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="음원 이름 검색" autocomplete="off"><kbd id="search-shortcut">⌘ K</kbd></label>
-            <button class="icon-button" id="refresh" title="새로고침" aria-label="새로고침">↻</button>
-            <label class="extension-select">확장자 <select id="extension-filter" aria-label="음원 확장자 필터"><option value="all" selected>전체</option></select></label>
+            <label class="extension-select"><span>확장자</span><select id="extension-filter" aria-label="음원 확장자 필터"><option value="all" selected>전체</option></select></label>
             <button class="button button-primary" id="number-files">번호 부여 실행</button>
             <button class="button button-remove-numbering" id="remove-numbering">번호 제거</button>
           </div>
@@ -78,7 +82,6 @@
             <div class="details-cover-frame"><img id="details-cover" alt="앨범 커버 미리보기" class="hidden"><span id="details-cover-placeholder">앨범 커버 없음</span></div>
             <div class="details-cover-nav hidden" id="details-cover-nav"><button class="details-cover-arrow" id="details-cover-prev" type="button" aria-label="이전 그림">‹</button><span id="details-cover-count"></span><button class="details-cover-arrow" id="details-cover-next" type="button" aria-label="다음 그림">›</button></div>
             <div class="details-cover-actions"><button class="button button-quiet" id="details-extract-cover" type="button">추출</button><button class="button button-quiet" id="details-change-cover" type="button">변경</button><button class="button button-quiet" id="details-crop-cover" type="button" disabled>자르기</button><button class="button button-quiet" id="details-remove-cover" type="button" disabled>삭제</button></div>
-            <input id="details-cover-file" type="file" accept=".jpg,.jpeg,.png,.gif,.bmp,.tif,.tiff,image/jpeg,image/png,image/gif,image/bmp,image/tiff" hidden>
           </section>
           <section class="details-fields" id="details-fields" aria-label="음원 세부정보"></section>
         </div>

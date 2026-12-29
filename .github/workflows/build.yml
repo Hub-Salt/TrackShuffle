@@ -45,9 +45,11 @@ jobs:
         with:
           name: TrackShuffle-macos
           path: desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
       - name: Upload Windows installer
         if: matrix.name == 'windows'
         uses: actions/upload-artifact@v6
         with:
           name: TrackShuffle-windows
           path: desktop/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.zip
+          if-no-files-found: error

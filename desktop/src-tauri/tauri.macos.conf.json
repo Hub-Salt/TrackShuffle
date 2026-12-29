@@ -1,15 +1,8 @@
 {
-  "productName": "TrackShuffle",
-  "mainBinaryName": "TrackShuffle",
-  "app": {
-    "windows": [
-      {
-        "title": "TrackShuffle",
-        "width": 1180,
-        "height": 819,
-        "minWidth": 760,
-        "minHeight": 560
-      }
-    ]
+  "bundle": {
+    "resources": {
+      "locales/ko.lproj/InfoPlist.strings": "ko.lproj/InfoPlist.strings",
+      "locales/en.lproj/InfoPlist.strings": "en.lproj/InfoPlist.strings"
+    }
   }
 }
