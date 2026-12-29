@@ -17,7 +17,7 @@ Apple Silicon과 Intel Mac에서 모두 실행되는 통합 `.app`과 설치용 
 ./build-mac.sh
 ```
 
-결과는 `src-tauri/target/universal-apple-darwin/release/bundle/` 아래의 `macos/트랙셔플.app`과 `dmg/`에 생성됩니다. 통합 빌드에는 Apple Silicon 및 Intel용 Rust 타깃이 모두 필요합니다. 서명되지 않은 개발 빌드는 배포용 서명 및 공증이 포함되지 않습니다.
+결과는 `src-tauri/target/universal-apple-darwin/release/bundle/` 아래의 `macos/TrackShuffle.app`과 `dmg/`에 생성됩니다. 통합 빌드에는 Apple Silicon 및 Intel용 Rust 타깃이 모두 필요합니다. 서명되지 않은 개발 빌드는 배포용 서명 및 공증이 포함되지 않습니다.
 
 Windows x64 설치 프로그램을 만들려면 Visual Studio C++ 빌드 도구가 설치된 Windows에서 다음 명령을 사용합니다.
 
