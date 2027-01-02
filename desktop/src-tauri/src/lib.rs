@@ -8,6 +8,7 @@ use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
+use tauri::Manager;
 use lofty::{
     config::WriteOptions,
     file::{AudioFile, TaggedFileExt},
@@ -266,29 +267,15 @@ where
 }
 
 #[tauri::command]
-async fn list_audio(path: String) -> Result<Vec<AudioEntry>, String> {
+async fn list_audio(app: tauri::AppHandle, path: String) -> Result<Vec<AudioEntry>, String> {
+    // 자체 재생(asset 프로토콜)은 연 폴더만 허용한다.
+    let _ = app.asset_protocol_scope().allow_directory(&path, true);
     run_blocking(move || list_audio_blocking(path)).await
 }
 
 fn list_audio_blocking(path: String) -> Result<Vec<AudioEntry>, String> {
     let folder = selected_directory(&path)?;
     list_folder(&folder)
-}
-
-#[tauri::command]
-fn open_audio_file(path: String, name: String) -> Result<(), String> {
-    if !valid_audio_name(&name) {
-        return Err("음원 파일 이름이 올바르지 않습니다.".into());
-    }
-    let folder = selected_directory(&path)?;
-    let file_path = folder.join(&name);
-    let metadata = fs::symlink_metadata(&file_path)
-        .map_err(|error| format!("음원 파일을 열지 못했습니다: {error}"))?;
-    if !metadata.is_file() || metadata.file_type().is_symlink() {
-        return Err("재생할 수 있는 일반 음원 파일이 아닙니다.".into());
-    }
-    tauri_plugin_opener::open_path(&file_path, None::<&str>)
-        .map_err(|error| format!("기본 앱으로 음원을 열지 못했습니다: {error}"))
 }
 
 #[tauri::command]
@@ -890,7 +877,7 @@ fn rename_batch_blocking(path: String, mapping: Vec<RenamePair>) -> Result<Vec<A
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![list_audio, open_audio_file, read_album_art, read_audio_details, save_audio_details, read_image_file, export_album_cover, rename_batch, check_interrupted, recover_interrupted, cancel_rename])
+        .invoke_handler(tauri::generate_handler![list_audio, read_album_art, read_audio_details, save_audio_details, read_image_file, export_album_cover, rename_batch, check_interrupted, recover_interrupted, cancel_rename])
         .run(tauri::generate_context!())
         .expect("트랙셔플 실행에 실패했습니다.");
 }

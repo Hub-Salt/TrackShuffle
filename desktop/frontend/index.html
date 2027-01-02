@@ -91,6 +91,7 @@
         <div class="details-footer"><div class="details-message hidden" id="details-message" role="status" aria-live="polite"></div><div class="details-actions"><button class="button button-primary" id="details-save" type="button" disabled>저장</button><button class="button button-quiet" id="details-close" type="button">닫기</button></div></div>
       </div>
     </dialog>
+    <div class="play-bar hidden" id="play-bar"><span class="play-bar-label" id="play-bar-label"></span><input class="play-bar-seek" id="play-bar-seek" type="range" min="0" max="1000" value="0" aria-label="재생 구간"><span class="play-bar-time" id="play-bar-time">0:00 / 0:00</span><input class="play-bar-volume" id="play-bar-volume" type="range" min="0" max="100" value="80" aria-label="볼륨"><button class="button button-quiet play-bar-stop" id="play-bar-stop" type="button">정지</button></div>
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </main>
   <script type="module" src="app.js"></script>

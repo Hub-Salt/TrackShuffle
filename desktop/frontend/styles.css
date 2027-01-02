@@ -17,6 +17,11 @@ tbody tr.selected td{color:#7d4a45}tbody tr.selected .entry-name{color:#763a34}
 @media(max-width:700px){.details-group-fields{grid-template-columns:1fr}.details-group-fields .details-field.wide{grid-column:auto}}
 .brand-mark-icon{display:block;width:22px;height:22px;color:#fff}
 .entry-icon.audio-playable{cursor:pointer}.entry-icon.audio-playable:hover{outline:2px solid #43a77b;outline-offset:2px}.entry-icon.audio-playable:hover::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;background:#0008;color:#fff;font-size:14px}
+tbody tr.playing{background:#e6f1ea}tbody tr.playing:hover{background:#e6f1ea}tbody tr.playing .entry-icon.audio-playable:hover::after{content:"■";font-size:11px}
+.play-bar{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:9px 18px;background:#fff;border-top:1px solid #e6e6e6;box-shadow:0 -4px 16px #12231a14}.play-bar-label{flex:0 1 auto;max-width:38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#237c58}
+.play-bar-seek{flex:1;min-width:80px;accent-color:#237c58}
+.play-bar-time{flex:none;font-size:12px;color:#666;font-variant-numeric:tabular-nums}.play-bar-stop{flex:none}
+.play-bar-volume{flex:none;width:90px;accent-color:#237c58}body.playing .toast{bottom:70px}body.playing .workspace{padding-bottom:52px}
 .toolbar-status{margin-top:0;min-height:34px;border-top:0;justify-content:flex-start;gap:10px;flex:none;white-space:nowrap;padding:0 4px;font-size:13px;font-weight:400;color:#303a33}.folder-heading{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}#item-count{flex:none;color:#555;font-size:14px;line-height:1.45;cursor:default;white-space:pre-line;margin-left:14px}.toolbar-status #operation-status{max-width:100px;overflow:hidden;text-overflow:ellipsis}.toolbar-status #operation-status.status-ready{color:#303a33;font-weight:400}
 @media(max-width:700px){.details-card{padding:20px 17px 16px}.details-content{grid-template-columns:1fr;gap:20px}.details-cover-frame{width:180px;height:180px}.details-cover-actions{align-self:center;padding:0}.details-fields{grid-template-columns:1fr;max-height:34vh}.inline-details-button{min-width:84px}}
 .details-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:none;margin-left:auto}

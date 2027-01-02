@@ -25,7 +25,7 @@ const APP_LANGUAGE = (navigator.languages?.[0] || navigator.language || 'en').to
 const APP_LOCALE = APP_LANGUAGE === 'en' ? 'en-US' : 'ko-KR';
 const ENGLISH_TEXT = {
   '트랙셔플': 'TrackShuffle', '트랙셔플 홈': 'TrackShuffle home', '폴더 선택': 'Choose Folder',
-  '음악 폴더를 선택하세요': 'Choose a music folder', '선택한 폴더 바로 안에 있는 음원 파일을 확인하고 무작위 번호를 지정할 수 있어요.': 'View audio files directly inside the selected folder and assign random numbers.', '폴더 선택하기': 'Choose Folder', '파일 탐색기': 'File Browser', '음원 이름 검색': 'Search audio files', '기본 앱으로 재생': 'Play with default app', 'OS 기본 앱으로 음원을 열지 못했습니다.': 'Could not open the audio file with the system default app.', '확장자': 'Extension', '음원 확장자 필터': 'Audio file type filter', '전체': 'All', '번호 부여 실행': 'Assign Numbers', '번호 제거': 'Remove Numbers', '이름': 'Name', '종류': 'Type', '수정한 날짜': 'Date Modified', '크기': 'Size', '음원 파일이 없어요': 'No audio files found', '선택한 폴더 바로 안에 음원 파일이 없습니다.': 'There are no audio files directly inside the selected folder.', '확인': 'Ready',
+  '음악 폴더를 선택하세요': 'Choose a music folder', '선택한 폴더 바로 안에 있는 음원 파일을 확인하고 무작위 번호를 지정할 수 있어요.': 'View audio files directly inside the selected folder and assign random numbers.', '폴더 선택하기': 'Choose Folder', '파일 탐색기': 'File Browser', '음원 이름 검색': 'Search audio files', '재생': 'Play', '정지': 'Stop', '볼륨': 'Volume', '재생 구간': 'Seek', '재생하지 못했어요. 파일 형식을 지원하지 않거나 파일이 없을 수 있어요.': 'Could not play this file. The format may be unsupported or the file may be missing.', '확장자': 'Extension', '음원 확장자 필터': 'Audio file type filter', '전체': 'All', '번호 부여 실행': 'Assign Numbers', '번호 제거': 'Remove Numbers', '이름': 'Name', '종류': 'Type', '수정한 날짜': 'Date Modified', '크기': 'Size', '음원 파일이 없어요': 'No audio files found', '선택한 폴더 바로 안에 음원 파일이 없습니다.': 'There are no audio files directly inside the selected folder.', '확인': 'Ready',
   '번호 변경 진행 상황': 'Numbering progress', '음원 파일 정리 중': 'Organizing audio files', '번호 변경을 준비하고 있어요': 'Preparing to update file names', '파일을 안전하게 처리하고 있습니다.': 'Processing files safely.', '진행률': 'Progress', '시작 중': 'Starting', '작업이 끝날 때까지 이 페이지를 닫지 마세요.': 'Keep this window open until the operation is complete.', '음원 일괄 정리': 'Batch audio organization', '파일명을 변경할까요?': 'Rename these files?', '취소': 'Cancel', '실행': 'Run', '음원 정보 편집': 'Edit audio metadata', '세부정보변경': 'Edit Details', '닫기': 'Close', '앨범 커버': 'Album cover', '앨범 커버 미리보기': 'Album cover preview', '앨범 커버 없음': 'No album cover', '앨범 커버 이미지 선택': 'Choose album cover image', '이전 그림': 'Previous image', '다음 그림': 'Next image', '앞표지': 'Front cover', '뒤표지': 'Back cover', '기타 그림': 'Other image', '추출': 'Export', '변경': 'Change', '자르기': 'Crop', '삭제': 'Remove', '음원 세부정보': 'Audio metadata', '저장': 'Save', '기본 정보': 'Basic Information', '제목': 'Title', '가수 / 아티스트': 'Artist', '앨범': 'Album', '앨범 아티스트': 'Album Artist', '장르': 'Genre', '연도 / 날짜': 'Year / Date', '트랙 번호': 'Track Number', '디스크 번호': 'Disc Number', '참여 정보': 'Credits', '작곡가': 'Composer', '추가 정보': 'Additional Information', '설명': 'Comment', '파일명에서 가져오기': 'Get from Filename', '파일명에서 가수와 제목 가져오기': 'Get artist and title from filename', '목록에서 선택하거나 직접 입력': 'Choose from the list or enter a value', '예: 2025 또는 2025-03-15': 'e.g. 2025 or 2025-03-15', '예: 03 또는 03/12': 'e.g. 03 or 03/12', '필요한 설명을 입력하세요': 'Enter a comment', '새 파일명(번호와 확장자 제외)': 'New filename (excluding number and extension)', '이름 변경 저장': 'Save filename change', '이름 변경 취소': 'Cancel filename change', '이름 변경': 'Rename', '검색 결과가 없습니다': 'No search results', '다른 이름으로 검색해 보세요.': 'Try another search term.', '다른 폴더를 선택해 보세요.': 'Try choosing another folder.',
   '먼저 음원이 있는 폴더를 선택하세요.': 'Choose an audio folder first.', '파일 수에 맞는 번호 자릿수를 정할 수 없습니다.': 'Could not determine a number of digits for this file count.', '선택 범위에 번호를 붙일 음원이 없습니다.': 'There are no audio files in the selected scope to number.', '선택한 폴더의 음원': 'audio files in the selected folder', '파일명 앞에 번호를 붙일까요?': 'Add numbers to the beginning of filenames?', '번호 부여': 'Assign Numbers', '번호가 있는 음원 확인 중…': 'Checking for numbered audio files…', '파일명 앞의 번호를 제거할까요?': 'Remove numbers from the beginning of filenames?', '번호 제거': 'Remove Numbers', '번호를 제거할 수 없습니다: ': 'Could not remove numbers: ', '파일을 안전하게 처리하고 있습니다.': 'Processing files safely.', '파일 이름을 순차적으로 바꾸고 있습니다.': 'Renaming files one at a time.', '임시 이름으로 이동': 'Moving to temporary names', '이름 변경': 'Renaming', '목록 갱신': 'Refreshing list', '새 이름 적용 중': 'Applying new names', '작업 실패': 'Operation failed', '작업 일부 완료': 'Operation partially completed', '이름 변경 중…': 'Renaming…', '음원 검색 중…': 'Searching audio files…', '검색 완료': 'Search complete', '작업을 마치지 못했습니다: ': 'Could not complete the operation: ', '파일명을 변경하지 못했습니다: ': 'Could not rename files: ', '이름을 변경하지 못했습니다: ': 'Could not rename: ', '이름에 / 또는 \\를 넣을 수 없습니다.': 'Names cannot contain / or \\.', '이름을 변경했습니다.': 'Name changed.', '음원 파일만 앨범 커버로 사용할 수 있습니다.': 'Only image files can be used as album covers.', '지원하지 않는 이미지 형식입니다.': 'Unsupported image format.', '이미지 파일만 추출할 수 있습니다.': 'Only image files can be exported.', '저장 위치를 선택하세요.': 'Choose a save location.',
   '파일명에서 가수와 제목을 나누는 하이픈(-)을 찾지 못했습니다.': 'Could not find a hyphen (-) separating the artist and title in the filename.', '파일명을 “가수 - 제목” 형식으로 확인해 주세요.': 'Check that the filename uses the “Artist - Title” format.', '가수와 제목을 입력했습니다. 저장 버튼을 눌러 적용하세요.': 'Artist and title filled in. Click Save to apply.', '추출할 앨범 커버가 없습니다.': 'There is no album cover to export.', '앨범 커버 이미지를 저장했습니다.': 'Album cover image exported.', '자를 앨범 커버가 없습니다.': 'There is no album cover to crop.', '이미 정사각형 이미지입니다.': 'The image is already square.', '가운데를 기준으로 정사각형으로 잘랐습니다. 저장을 눌러 적용하세요.': 'Cropped to a centered square. Click Save to apply.', '음원 세부정보를 저장했습니다.': 'Audio metadata saved.', '앨범 커버 삭제를 준비했습니다. 저장을 눌러 적용하세요.': 'Album cover removal is ready. Click Save to apply.', '8MB 이하의 JPG, PNG, GIF, BMP, TIFF 이미지 파일을 선택하세요.': 'Choose a JPG, PNG, GIF, BMP, or TIFF image no larger than 8 MB.', '앨범 커버 이미지를 읽지 못했습니다.': 'Could not read the album cover image.', '저장 중…': 'Saving…',
@@ -49,7 +49,6 @@ Object.assign(ENGLISH_TEXT, {
   '이전 작업 기록이 남아 있어요. 폴더를 다시 열어 복구를 먼저 해주세요.': 'A previous operation record remains. Reopen the folder and recover first.',
   '이전 작업이 중단되어 임시 이름으로 남은 파일이 있어요. 폴더를 다시 열어 복구를 먼저 해주세요.': 'A previous operation was interrupted and files remain under temporary names. Reopen the folder and recover first.',
   '작업을 마치지 못했어요. 다시 시도해 주세요.': 'Could not finish the operation. Please try again.',
-  '재생할 수 있는 일반 음원 파일이 아닙니다.': 'This is not a regular audio file that can be played.',
   '지원하지 않는 이미지 형식입니다. JPG, PNG, GIF, BMP, TIFF 또는 WEBP를 사용하세요.': 'Unsupported image format. Use JPG, PNG, GIF, BMP, TIFF, or WEBP.',
 
   '음원 목록 확인 중…': 'Checking audio files…', '번호가 있는 음원 확인 중…': 'Checking for numbered audio files…',
@@ -88,7 +87,6 @@ function translateText(value) {
     [/^(.+) 복구 실패$/, (_, name) => `Could not recover ${name}`],
     [/^(\d+)개는 복구했지만 (\d+)개는 되찾지 못했어요\. 파일이 잠겨 있거나 사용 중일 수 있어요\. 폴더를 다시 열어 복구를 시도해 주세요\.$/, (_, ok, fail) => `Recovered ${ok} files, but ${fail} could not be restored. They may be locked or in use. Reopen the folder to try recovery again.`],
     [/^(.+): 마침표로 시작하는 이름은 숨김 파일이 되어 목록에서 사라져요\.$/, (_, name) => `${name}: names starting with a dot become hidden files and disappear from the list.`],
-    [/^기본 앱으로 음원을 열지 못했습니다: (.+)$/, (_, e) => `Could not open the audio file with the default app: ${e}`],
     [/^새 이름을 적용하지 못했어요: (.+)\. 잠겨 있거나 사용 중일 수 있어요\.$/, (_, name) => `Could not apply the new name: ${name}. The file may be locked or in use.`],
     [/^이름을 바꾸지 못했어요: (.+)\. 잠겨 있거나 사용 중일 수 있어요\.$/, (_, name) => `Could not rename: ${name}. The file may be locked or in use.`],
     [/^원래 파일명 복구에 실패했습니다: (.+)$/, (_, e) => `Could not restore the original filenames: ${e}`],
@@ -191,6 +189,7 @@ async function chooseFolder() {
   try {
     const selected = await window.__TAURI__.dialog.open({ directory: true, multiple: false, title: translateText('음원 폴더 선택') });
     if (!selected) return;
+    stopPlayback();
     $('#extension-filter').value = 'all';
     $('#search').value = '';
     const folderPath = Array.isArray(selected) ? selected[0] : selected;
@@ -295,6 +294,7 @@ function renderRows(entries) {
   for (const entry of entries) {
     const row = document.createElement('tr');
     row.dataset.fileName = entry.name;
+    if (playingName && playingName === (entry.originalName ?? entry.name)) row.classList.add('playing');
     const nameCell = document.createElement('td');
     const nameWrap = document.createElement('div'); nameWrap.className = 'name-cell';
     const icon = document.createElement('span'); icon.className = 'entry-icon file'; icon.textContent = fileGlyph(entry.name);
@@ -303,10 +303,10 @@ function renderRows(entries) {
       icon.append(cover);
       queueAlbumArt(entry, cover);
       icon.classList.add('audio-playable');
-      icon.title = translateText('기본 앱으로 재생');
+      icon.title = translateText(playingName === (entry.originalName ?? entry.name) ? '정지' : '재생');
       icon.addEventListener('click', (event) => {
         event.stopPropagation();
-        openAudioFile(entry);
+        togglePlayback(entry);
       });
     }
     nameWrap.append(icon);
@@ -364,16 +364,56 @@ function queueAlbumArt(entry, image) {
   albumArtQueue.push({ entry, image });
   pumpAlbumArtQueue();
 }
-async function openAudioFile(entry) {
-  try {
-    await invoke('open_audio_file', {
-      path: state.current,
-      name: entry.originalName ?? entry.name,
-    });
-  } catch (error) {
-    console.error('Could not open audio file with the default app:', error);
-    notify('OS 기본 앱으로 음원을 열지 못했습니다.', true);
-  }
+let player = null;
+let playingName = null;
+let playVolume = localStorage.getItem('play-volume') === null ? 80 : Math.min(100, Math.max(0, Number(localStorage.getItem('play-volume')) || 0));
+function formatPlayTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const total = Math.floor(seconds);
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+function updatePlayProgress() {
+  const duration = player?.duration;
+  const current = player?.currentTime ?? 0;
+  $('#play-bar-seek').value = Number.isFinite(duration) && duration > 0 ? Math.round(current / duration * 1000) : 0;
+  $('#play-bar-time').textContent = formatPlayTime(current) + ' / ' + formatPlayTime(duration);
+}
+function stopPlayback() {
+  if (player) { const audio = player; player = null; audio.pause(); audio.removeAttribute('src'); audio.load(); }
+  playingName = null;
+  $('#play-bar').classList.add('hidden');
+  document.body.classList.remove('playing');
+  list.querySelectorAll('tr.playing').forEach(row => row.classList.remove('playing'));
+}
+function togglePlayback(entry) {
+  const name = entry.originalName ?? entry.name;
+  if (player && playingName === name) { stopPlayback(); return; }
+  stopPlayback();
+  const separator = state.current.includes('\\') ? '\\' : '/';
+  const filePath = state.current.replace(/[\\/]+$/, '') + separator + name;
+  const audio = new Audio(window.__TAURI__.core.convertFileSrc(filePath));
+  audio.volume = playVolume / 100;
+  player = audio;
+  playingName = name;
+  const stem = stripAudioExtension(entry.name);
+  $('#play-bar-label').textContent = '▶ ' + stem.slice(fixedNumberPrefix(stem).length);
+  $('#play-bar').classList.remove('hidden');
+  document.body.classList.add('playing');
+  list.querySelector(`tr[data-file-name="${CSS.escape(entry.name)}"]`)?.classList.add('playing');
+  updatePlayProgress();
+  audio.addEventListener('loadedmetadata', () => { if (player === audio) updatePlayProgress(); });
+  audio.addEventListener('timeupdate', () => { if (player === audio) updatePlayProgress(); });
+  audio.addEventListener('ended', () => { if (player === audio) stopPlayback(); });
+  audio.addEventListener('error', () => {
+    if (player !== audio) return;
+    stopPlayback();
+    notify('재생하지 못했어요. 파일 형식을 지원하지 않거나 파일이 없을 수 있어요.', true);
+  });
+  audio.play().catch(() => {
+    if (player !== audio) return;
+    stopPlayback();
+    notify('재생하지 못했어요. 파일 형식을 지원하지 않거나 파일이 없을 수 있어요.', true);
+  });
 }
 function pumpAlbumArtQueue() {
   while (albumArtWorkers < 4 && albumArtQueue.length) {
@@ -648,6 +688,7 @@ async function cropAudioCover() {
 async function saveAudioDetails() {
   if (!detailsSession || detailsCropping || $('#details-save').disabled) return;
   const detailsToSave = currentDetailsValues();
+  stopPlayback();
   detailsSaving = true;
   const button = $('#details-save'); button.disabled = true; button.textContent = translateText('저장 중…');
   $('#details-close').disabled = true; $('#details-close-x').disabled = true;
@@ -866,6 +907,7 @@ async function renameEntry(entry, enteredName) {
   if (entry._renaming) return;
   entry._renaming = true;
   try {
+    stopPlayback();
     setBusy('이름 변경 중…');
     const entries = await invoke('rename_batch', { path: state.current, mapping: [{ from: entry.originalName ?? entry.name, to: normalizeUnicode(nextName) }] });
     state.selected = null; state.editing = null;
@@ -1082,6 +1124,7 @@ async function prepareRemoval() {
 }
 
 async function applyRenamePlan(plan, options) {
+  stopPlayback();
   const button = $(options.buttonId);
   button.disabled = true;
   const cancelButton = $('#loading-cancel');
@@ -1105,6 +1148,7 @@ async function applyRenamePlan(plan, options) {
 }
 $('.brand').addEventListener('click', event => {
   event.preventDefault();
+  stopPlayback();
   state.root = null;
   state.current = null;
   state.entries = [];
@@ -1118,6 +1162,19 @@ $('.brand').addEventListener('click', event => {
   workspace.classList.add('hidden');
   welcome.classList.remove('hidden');
 });
+$('#play-bar-stop').addEventListener('click', stopPlayback);
+$('#play-bar-seek').addEventListener('input', (event) => {
+  if (player && Number.isFinite(player.duration) && player.duration > 0) {
+    player.currentTime = Number(event.target.value) / 1000 * player.duration;
+    updatePlayProgress();
+  }
+});
+$('#play-bar-volume').value = playVolume;
+$('#play-bar-volume').addEventListener('input', (event) => {
+  playVolume = Number(event.target.value);
+  localStorage.setItem('play-volume', String(playVolume));
+  if (player) player.volume = playVolume / 100;
+});
 $('#choose-folder').addEventListener('click', chooseFolder);
 $('#choose-folder-empty').addEventListener('click', chooseFolder);
 $('#number-files').addEventListener('click', prepareNumbering);
@@ -1127,4 +1184,19 @@ $('#search').addEventListener('input', (event) => searchEntries(event.target.val
 window.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#search').focus(); }
   if (event.key === 'Escape' && document.activeElement === $('#search')) { $('#search').value = ''; searchEntries(''); }
+  if (!player || event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    const duration = Number.isFinite(player.duration) ? player.duration : Infinity;
+    player.currentTime = Math.min(duration, Math.max(0, player.currentTime + (event.key === 'ArrowRight' ? 10 : -10)));
+    updatePlayProgress();
+  } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    playVolume = Math.min(100, Math.max(0, playVolume + (event.key === 'ArrowUp' ? 5 : -5)));
+    $('#play-bar-volume').value = playVolume;
+    localStorage.setItem('play-volume', String(playVolume));
+    player.volume = playVolume / 100;
+  }
 });
